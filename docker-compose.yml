@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: grading
+      MYSQL_USER: grading
+      MYSQL_PASSWORD: grading
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://grading:grading@mysql:3306/grading
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+      - ./templates:/app/templates
+    depends_on:
+      - mysql
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  mysql_data:

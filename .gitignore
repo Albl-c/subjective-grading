@@ -1,0 +1,12 @@
+# 虚拟环境（依赖只装在这里，勿提交）
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+uploads/
+*.db
+.env
+node_modules/
+dist/
